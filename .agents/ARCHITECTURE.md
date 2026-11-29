@@ -58,8 +58,8 @@ the **Magic Link** template and the **Confirm signup** template (used for new
 users), for example:
 
 ```html
-<h2>Sign in to Pet Hut</h2>
-<p><a href="{{ .ConfirmationURL }}">Continue to Pet Hut</a></p>
+<h2>Sign in to Pawpion</h2>
+<p><a href="{{ .ConfirmationURL }}">Continue to Pawpion</a></p>
 <p>Or enter this verification code: <strong>{{ .Token }}</strong></p>
 <p>Use either the link or the code once. If you did not request this, ignore this email.</p>
 ```
@@ -87,6 +87,17 @@ Vite, normally `http://localhost:5173`. If a development server is already
 running, use its existing URL instead of starting another one. Run
 `npm run build` to check the production build.
 
+## Static hosting
+
+See `readme.md` for SFTP deployment and production prerequisites. Set
+`VITE_BASE_PATH` to `/` for the domain root or to the app's exact path with
+leading/trailing slashes for a subdirectory deployment. Vite asset URLs,
+React Router links, and OAuth callback URLs use the configured base path.
+`public/.htaccess` is copied into `dist` for Apache SPA route fallback when
+rewrite overrides are enabled; other web servers need an equivalent fallback
+separately. The build embeds its Supabase URL and publishable key at build time
+and must be rebuilt for another project or path.
+
 ## Google sign-in setup
 
 1. In Google Auth Platform, configure the consent screen, audience and test
@@ -112,8 +123,11 @@ running, use its existing URL instead of starting another one. Run
    cannot be resumed after revalidation, the cart opens for correction.
 
 The Google client ID and secret are configured outside this repository.
-Email and phone OTP remain available. Automatic identity linking is handled
-by Supabase for matching verified emails.
+Email and phone OTP remain available. Supabase automatic account linking is the
+chosen strategy: when a new OAuth identity has the same verified email as an
+existing user, Supabase links it to that Auth user. This does not retroactively
+merge two Auth users that already exist. The app does not perform its own
+email/phone matching or account merge.
 
 ## Account linking and verified contacts
 
@@ -137,6 +151,16 @@ verification with user-controlled test accounts and codes are on hold in Phase
 TBD. Adding phone sign-in methods is also on hold there; existing phone OTP
 sign-in is unchanged. Separately created account conflicts and recovery are
 deferred with Batch 6.3 to Phase TBD.
+
+Manual linking remains available to a signed-in user for a new provider
+identity. If that identity is already linked to another account, linking fails
+closed; the app tells the user to sign in with that identity's existing
+account. Orders and other account data stay with their original Auth user.
+Supabase does not document moving an identity between users, so do not edit
+`auth.identities` directly or implement a custom merge. Deleting an Auth user
+can cascade `orders.user_id`, and already-issued access tokens can remain valid
+until expiry. Any future data-consolidation feature would need separate
+approval and a supported, verified strategy.
 
 ## Managing offers and delivery areas
 
