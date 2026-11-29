@@ -6,7 +6,7 @@ export default function Footer({ onSignInClick, isAuthenticated = false }) {
       <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-8 sm:px-8 md:flex-row md:items-center md:justify-between">
         <div>
           <Link to="/" className="text-lg font-semibold tracking-tight text-stone-900">
-            pet hut<span className="text-emerald-700">.</span>
+            pawpion<span className="text-emerald-700">.</span>
           </Link>
           <p className="mt-1 text-sm text-stone-500">Thoughtful essentials for pets across Karnataka.</p>
         </div>
@@ -22,7 +22,7 @@ export default function Footer({ onSignInClick, isAuthenticated = false }) {
             {isAuthenticated ? 'Account' : 'Sign in'}
           </button>
         </nav>
-        <p className="text-xs text-stone-400">© {new Date().getFullYear()} Pet Hut</p>
+        <p className="text-xs text-stone-400">© {new Date().getFullYear()} Pawpion</p>
       </div>
     </footer>
   )

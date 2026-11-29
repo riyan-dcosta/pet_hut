@@ -58,8 +58,8 @@ the **Magic Link** template and the **Confirm signup** template (used for new
 users), for example:
 
 ```html
-<h2>Sign in to Pet Hut</h2>
-<p><a href="{{ .ConfirmationURL }}">Continue to Pet Hut</a></p>
+<h2>Sign in to Pawpion</h2>
+<p><a href="{{ .ConfirmationURL }}">Continue to Pawpion</a></p>
 <p>Or enter this verification code: <strong>{{ .Token }}</strong></p>
 <p>Use either the link or the code once. If you did not request this, ignore this email.</p>
 ```

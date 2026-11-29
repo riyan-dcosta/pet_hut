@@ -69,7 +69,7 @@ export default function ShopPage({
     <div className="mx-auto max-w-7xl px-4 py-9 sm:px-8 sm:py-16">
       <header className="max-w-2xl">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-800">
-          The Pet Hut shop
+          The Pawpion shop
         </p>
         <h1 className="mt-4 text-3xl font-medium tracking-tight text-stone-900 sm:text-4xl lg:text-5xl">
           Good things for good pets.

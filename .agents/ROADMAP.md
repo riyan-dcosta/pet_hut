@@ -1,4 +1,4 @@
-# Pet Hut Roadmap
+# Pawpion Roadmap
 
 ## Project
 
@@ -7,6 +7,8 @@ checks, and guest cart browsing.
 
 ## Completed phases
 
+- Website branding updated to Pawpion; hosted email templates require a separate
+  dashboard update.
 - Phases 1–5: Project setup, storefront, cart, checkout, orders, Supabase
   integration, and responsive UI.
 - Phase 6: Google sign-in and account-method UI are implemented. Supabase

@@ -125,9 +125,9 @@ export default function Navbar({
           to="/"
           onClick={closeMenu}
           className="text-xl font-semibold tracking-tight text-stone-900"
-          aria-label="Pet Hut home"
+          aria-label="Pawpion home"
         >
-          pet hut<span className="text-emerald-700">.</span>
+          pawpion<span className="text-emerald-700">.</span>
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex" aria-label="Main navigation">

@@ -1,6 +1,11 @@
 # Execution State
 
 [Completed Batch]
+Website branding updated to Pawpion. Existing storage keys, deployment paths,
+database identifiers, and product brand records are unchanged. Hosted email
+templates must be updated separately.
+
+[Completed Batch]
 Phase 7, Batches 7.1–7.4 — Dark, light, and system theme support implemented
 and verified.
 UI-001 — Resolved mobile cart badge spacing.

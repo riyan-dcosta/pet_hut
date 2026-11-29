@@ -1,4 +1,4 @@
-# Pet Hut deployment
+# Pawpion deployment
 
 This is a static Vite application backed by Supabase. It requires a web
 server at the root of an HTTPS domain and server-side single-page application
